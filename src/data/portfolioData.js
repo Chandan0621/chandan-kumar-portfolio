@@ -7,17 +7,17 @@ export const PROFILE = {
   location: 'Patna, India — Working Globally',
   email: 'chandan@proposaliqai.com',
   web3formsAccessKey:
-    import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'YOUR_WEB3FORMS_ACCESS_KEY',
+    import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '82d419c0-dee1-4d35-b35f-f26ecae34044',
   socials: [
     {
       name: 'LinkedIn',
-      handle: 'in/chandankumar',
-      url: 'https://linkedin.com',
+      handle: 'in/chandan-kumarwork',
+      url: 'https://www.linkedin.com/in/chandan-kumarwork',
     },
     {
       name: 'GitHub',
-      handle: 'github.com/chandankumar',
-      url: 'https://github.com',
+      handle: 'Chandan0621',
+      url: 'https://github.com/Chandan0621/Chandan0621.github.io',
     },
     {
       name: 'Upwork',
