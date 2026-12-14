@@ -140,8 +140,8 @@ export const WORK_POSTS = [
     title: 'ApnaDera',
     subtitle: 'Web App • Room & Roommate Finder',
     visitLabel: 'Visit',
-    visitUrl: 'https://ai.studio/apps/9b420de9-c02b-43f5-b567-0aaa72fcd10d',
-    browserUrl: 'ai.studio/apps/9b420de9...',
+    visitUrl: 'https://apnadera.ai.studio',
+    browserUrl: 'apnadera.ai.studio',
     mediaType: 'apnadera',
     caption:
       'Crowdsourced room-rental and roommate matching platform built with Firebase and 20-day auto-expiry listings so students never chase stale rooms.',
