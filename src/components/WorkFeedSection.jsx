@@ -25,7 +25,7 @@ function ScoreRing({ label, value }) {
   );
 }
 
-function BrowserFrame({ url, children }) {
+function BrowserFrame({ url, href, children }) {
   return (
     <div className="w-full overflow-hidden rounded-2xl border border-[#231A14]/12 bg-[#FAF7F2] shadow-md shadow-[#231A14]/10">
       {/* Window chrome */}
@@ -35,9 +35,20 @@ function BrowserFrame({ url, children }) {
           <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]" />
         </div>
-        <div className="mx-auto flex-1 max-w-[210px] truncate rounded-full border border-[#231A14]/10 bg-[#FAF7F2] px-3 py-0.5 text-center text-[10px] font-medium text-[#6E6259]">
-          {url}
-        </div>
+        {href ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto flex-1 max-w-[210px] truncate rounded-full border border-[#231A14]/10 bg-[#FAF7F2] px-3 py-0.5 text-center text-[10px] font-semibold text-[#B84A27] transition-colors hover:border-[#B84A27]"
+          >
+            {url}
+          </a>
+        ) : (
+          <div className="mx-auto flex-1 max-w-[210px] truncate rounded-full border border-[#231A14]/10 bg-[#FAF7F2] px-3 py-0.5 text-center text-[10px] font-medium text-[#6E6259]">
+            {url}
+          </div>
+        )}
       </div>
       <div className="p-4">{children}</div>
     </div>
@@ -124,7 +135,7 @@ export default function WorkFeedSection({ onOpenContact, onShare }) {
                 {/* Card Media Area (#EBD5C1 Peach/Tan Frame) */}
                 <div className="bg-[#EBD5C1] p-4 sm:p-5">
                   {post.mediaType === 'lighthouse' && (
-                    <BrowserFrame url={post.browserUrl}>
+                    <BrowserFrame url={post.browserUrl} href={post.visitUrl}>
                       <div className="flex items-center justify-between gap-2 border-b border-[#231A14]/8 pb-3">
                         <div>
                           <p className="text-xs font-extrabold text-[#231A14]">
@@ -147,7 +158,7 @@ export default function WorkFeedSection({ onOpenContact, onShare }) {
                   )}
 
                   {post.mediaType === 'apnadera' && (
-                    <BrowserFrame url={post.browserUrl}>
+                    <BrowserFrame url={post.browserUrl} href={post.visitUrl}>
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#B84A27]/12 text-[#B84A27]">
@@ -280,7 +291,18 @@ export default function WorkFeedSection({ onOpenContact, onShare }) {
                 {/* Card Caption & Hashtags */}
                 <div className="px-4 pb-4">
                   <p className="text-sm leading-[1.6] text-[#231A14]">
-                    <strong className="font-extrabold">{post.title}</strong>{' '}
+                    {post.visitUrl ? (
+                      <a
+                        href={post.visitUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-extrabold underline decoration-[#B84A27]/40 underline-offset-2 hover:text-[#B84A27]"
+                      >
+                        {post.title}
+                      </a>
+                    ) : (
+                      <strong className="font-extrabold">{post.title}</strong>
+                    )}{' '}
                     <span className="text-[#6E6259]">{post.caption}</span>
                   </p>
 
@@ -294,8 +316,19 @@ export default function WorkFeedSection({ onOpenContact, onShare }) {
                 </div>
               </div>
 
-              <div className="border-t border-[#231A14]/8 px-4 py-3">
+              <div className="flex items-center justify-between gap-2 border-t border-[#231A14]/8 px-4 py-3">
                 <p className="text-[11px] font-medium text-[#6E6259]">{post.footerNote}</p>
+                {post.visitUrl && (
+                  <a
+                    href={post.visitUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#B84A27] hover:underline"
+                  >
+                    <span>Live Site</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
               </div>
             </article>
           );

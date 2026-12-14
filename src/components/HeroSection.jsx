@@ -122,10 +122,20 @@ export default function HeroSection({ onSelectStory, onOpenContact }) {
             </span>
           </div>
 
-          {/* Bottom-right floating pill */}
-          <div className="absolute right-1 bottom-4 z-20 rounded-full border border-[#231A14]/10 bg-[#FAF7F2]/92 px-3.5 py-1.5 text-[11px] font-semibold text-[#231A14] shadow-md shadow-[#231A14]/10 backdrop-blur-md sm:right-4">
-            Founder @ <span className="text-[#B84A27]">ProposalIQAI</span>
-          </div>
+          {/* Bottom-right floating pill (clickable link to ProposalIQAI) */}
+          <a
+            href="https://proposaliqai.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute right-1 bottom-4 z-20 inline-flex items-center gap-1 rounded-full border border-[#231A14]/10 bg-[#FAF7F2]/92 px-3.5 py-1.5 text-[11px] font-semibold text-[#231A14] shadow-md shadow-[#231A14]/10 backdrop-blur-md transition-colors hover:border-[#B84A27] sm:right-4"
+          >
+            <span>
+              Founder @ <span className="text-[#B84A27]">ProposalIQAI</span>
+            </span>
+            <span aria-hidden="true" className="text-[#B84A27]">
+              &rarr;
+            </span>
+          </a>
         </div>
       </div>
     </section>
